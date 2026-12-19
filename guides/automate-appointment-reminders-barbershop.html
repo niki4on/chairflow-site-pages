@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Automate Appointment Reminders and Follow-Ups for a Barbershop | ChairFlow</title><meta name="description" content="Step by step: send reminders, review requests and rebooking messages automatically from your booking calendar using Make, with no coding."><link rel="canonical" href="https://chairflow-site.netlify.app/guides/automate-appointment-reminders-barbershop.html">
+<meta property="og:title" content="How to Automate Appointment Reminders and Follow-Ups for a Barbershop | ChairFlow"><meta property="og:description" content="Step by step: send reminders, review requests and rebooking messages automatically from your booking calendar using Make, with no coding."><meta property="og:type" content="article">
+<link rel="stylesheet" href="/chairflow-site-pages/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Automate Appointment Reminders and Follow-Ups for a Barbershop", "datePublished": "2026-12-16", "description": "Step by step: send reminders, review requests and rebooking messages automatically from your booking calendar using Make, with no coding.", "author": {"@type": "Organization", "name": "ChairFlow"}}</script></head><body>
+<header><nav><a class="logo" href="/chairflow-site-pages/">ChairFlow</a><a href="/chairflow-site-pages/guides/">Guides</a><a href="/chairflow-site-pages/about.html">About</a><a href="/chairflow-site-pages/disclosure.html">Disclosure</a></nav></header>
+<main><h1>How to Automate Appointment Reminders and Follow-Ups for a Barbershop</h1><p class='meta'>Published 2026-12-16</p><p class="disc">Disclosure: some links on this page are affiliate links. If you buy through them we may earn a commission at no extra cost to you. It does not change what we recommend.</p><p>No-shows are the quiet cost of every barbershop. One missed 30-minute slot is lost money you cannot get back. Most booking apps send a reminder, but you may want more control: a message in your own words, a second reminder two hours before, a thank-you with a review link afterwards. You can set this up yourself with a no-code automation tool.</p>
+<p>This guide uses <a href="https://www.make.com/en/register?pc=niki4on" rel="sponsored noopener">Make</a>, a visual automation tool. You connect apps with blocks, no programming. Make has a free plan to test with, so you can build the flow before you pay for anything. Check the current plan limits on their site.</p>
+<h2>What we will build</h2>
+<p>Three small automations that run on your booking calendar:</p>
+<ol>
+<li>A reminder the day before the appointment.</li>
+<li>A thank-you message with a review link after the appointment.</li>
+<li>A nudge to book again 4 to 6 weeks later.</li>
+</ol>
+<h2>What you need</h2>
+<ul>
+<li>A calendar that holds your bookings. Most booking apps can sync to Google Calendar, and that works as the source for everything below.</li>
+<li>A way to message clients: email works out of the box. For SMS or WhatsApp you need a messaging provider connected to Make, and clients must have agreed to receive messages from you.</li>
+<li>A Make account.</li>
+</ul>
+<h2>Step 1: Connect your calendar</h2>
+<p>In Make, create a new scenario and add the Google Calendar module. Choose the trigger that watches events. Pick the calendar your bookings land in. Make will read each new event, including its title, start time and the client's contact details if your booking app writes them into the event description.</p>
+<p>Tip: ask your booking app to put the client's name and email or phone number in the event description in a fixed format. Make reads that text reliably when the format never changes.</p>
+<h2>Step 2: The day-before reminder</h2>
+<p>Set the scenario to run on a schedule, for example every day at 5 pm. Add a filter so that only events starting tomorrow pass through. Then add an email or messaging module and write a short text:</p>
+<blockquote>
+<p>Hi {first name}, this is a reminder of your appointment tomorrow at {time}. Reply here if you need to move it. See you soon.</p>
+</blockquote>
+<p>Keep it short and give a simple way to cancel. A client who cancels early lets you fill the slot. A client who forgets leaves it empty.</p>
+<h2>Step 3: The thank-you and review request</h2>
+<p>Create a second scenario that runs every evening. Filter events that ended today. Send a message:</p>
+<blockquote>
+<p>Thanks for coming in today. If you liked your cut, a short review helps us a lot: {your Google review link}</p>
+</blockquote>
+<p>Your Google review link comes from your Google Business Profile ("Get more reviews"). More reviews help you show up when people search for a barber near them.</p>
+<h2>Step 4: The rebooking nudge</h2>
+<p>A third scenario runs once a day and looks for events from 28 to 42 days ago. If the client has no newer booking, send:</p>
+<blockquote>
+<p>Time for a fresh cut? You can book your next slot here: {your booking link}</p>
+</blockquote>
+<p>To check for a newer booking, add a Google Calendar search step that looks for future events with the same client email.</p>
+<h2>Step 5: Test before you trust it</h2>
+<p>Run each scenario on one fake booking with your own contact details. Check the wording, the time, and that the right person gets the message. Then turn on scheduling. Look at the run history in Make once a week for the first month.</p>
+<h2>Keep it legal and polite</h2>
+<ul>
+<li>Only message clients who gave you their contact details for appointments.</li>
+<li>Add a way to opt out.</li>
+<li>Do not send more than these three messages. Too many messages push clients away.</li>
+</ul>
+<h2>If a tool is too much work</h2>
+<p>If your booking app already sends good reminders, you may only need the review request and the rebooking nudge. Compare apps first in our <a href="/chairflow-site-pages/guides/best-barbershop-booking-software.html">barbershop booking software guide</a>, then add automation where the app falls short.</p></main>
+<footer><nav><span>© ChairFlow. Some links are affiliate links, see <a href="/chairflow-site-pages/disclosure.html">disclosure</a>.</span></nav></footer></body></html>

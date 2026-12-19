@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sync Your Booking Calendar With Google Sheets (Simple Make Setup) | ChairFlow</title><meta name="description" content="Log every new booking into a Google Sheet automatically, so you can track clients, revenue and no-shows without manual typing."><link rel="canonical" href="https://chairflow-site.netlify.app/guides/sync-booking-calendar-google-sheets.html">
+<meta property="og:title" content="Sync Your Booking Calendar With Google Sheets (Simple Make Setup) | ChairFlow"><meta property="og:description" content="Log every new booking into a Google Sheet automatically, so you can track clients, revenue and no-shows without manual typing."><meta property="og:type" content="article">
+<link rel="stylesheet" href="/chairflow-site-pages/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sync Your Booking Calendar With Google Sheets (Simple Make Setup)", "datePublished": "2026-12-17", "description": "Log every new booking into a Google Sheet automatically, so you can track clients, revenue and no-shows without manual typing.", "author": {"@type": "Organization", "name": "ChairFlow"}}</script></head><body>
+<header><nav><a class="logo" href="/chairflow-site-pages/">ChairFlow</a><a href="/chairflow-site-pages/guides/">Guides</a><a href="/chairflow-site-pages/about.html">About</a><a href="/chairflow-site-pages/disclosure.html">Disclosure</a></nav></header>
+<main><h1>Sync Your Booking Calendar With Google Sheets (Simple Make Setup)</h1><p class='meta'>Published 2026-12-17</p><p class="disc">Disclosure: some links on this page are affiliate links. If you buy through them we may earn a commission at no extra cost to you. It does not change what we recommend.</p><p>A booking calendar tells you who is coming. A spreadsheet tells you how the business is doing. Linking them takes about 20 minutes and saves hours of typing.</p>
+<h2>Why bother</h2>
+<ul>
+<li>See visits per client and per barber.</li>
+<li>Spot clients who stopped coming.</li>
+<li>Feed other automations, such as <a href="/chairflow-site-pages/guides/rebooking-reminder-automation-salons.html">rebooking reminders</a> and <a href="/chairflow-site-pages/guides/weekly-revenue-report-automation-salon.html">weekly reports</a>.</li>
+</ul>
+<h2>Set up the sheet</h2>
+<p>Create columns: date, time, client name, phone, service, price, barber, status.</p>
+<h2>Build the flow</h2>
+<p>In <a href="https://www.make.com/en/register?pc=niki4on">Make</a> (free plan available, check limits):</p>
+<ol>
+<li>Trigger: a new or updated event in your calendar (Google Calendar works with most booking apps).</li>
+<li>Action: add a row in Google Sheets.</li>
+<li>Map the event fields to your columns.</li>
+<li>Optional: update the same row when the event is cancelled, using the event ID as a key.</li>
+</ol>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Names mixed with services in the event title.</strong> Use a consistent title format, such as "Name - Service".</li>
+<li><strong>Duplicate rows.</strong> Search the sheet by event ID before adding.</li>
+<li><strong>Time zones.</strong> Set the same time zone in the calendar, Make and the sheet.</li>
+</ul>
+<h2>Keep it clean</h2>
+<p>One row per booking, no manual edits to the automated columns. Add your own notes in a separate column.</p></main>
+<footer><nav><span>© ChairFlow. Some links are affiliate links, see <a href="/chairflow-site-pages/disclosure.html">disclosure</a>.</span></nav></footer></body></html>

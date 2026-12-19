@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waitlist Automation for a Fully Booked Barber | ChairFlow</title><meta name="description" content="Fill cancelled slots fast by messaging a waitlist automatically, using a form, a sheet and a simple Make scenario."><link rel="canonical" href="https://chairflow-site.netlify.app/guides/waitlist-automation-fully-booked-barber.html">
+<meta property="og:title" content="Waitlist Automation for a Fully Booked Barber | ChairFlow"><meta property="og:description" content="Fill cancelled slots fast by messaging a waitlist automatically, using a form, a sheet and a simple Make scenario."><meta property="og:type" content="article">
+<link rel="stylesheet" href="/chairflow-site-pages/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Waitlist Automation for a Fully Booked Barber", "datePublished": "2026-12-17", "description": "Fill cancelled slots fast by messaging a waitlist automatically, using a form, a sheet and a simple Make scenario.", "author": {"@type": "Organization", "name": "ChairFlow"}}</script></head><body>
+<header><nav><a class="logo" href="/chairflow-site-pages/">ChairFlow</a><a href="/chairflow-site-pages/guides/">Guides</a><a href="/chairflow-site-pages/about.html">About</a><a href="/chairflow-site-pages/disclosure.html">Disclosure</a></nav></header>
+<main><h1>Waitlist Automation for a Fully Booked Barber</h1><p class='meta'>Published 2026-12-17</p><p class="disc">Disclosure: some links on this page are affiliate links. If you buy through them we may earn a commission at no extra cost to you. It does not change what we recommend.</p><p>When you are fully booked, you turn people away. When someone cancels, the slot often stays empty. A waitlist connects the two.</p>
+<h2>The idea</h2>
+<ol>
+<li>Clients who cannot find a slot join a waitlist through a short form.</li>
+<li>When a slot opens, the first matching person gets a message.</li>
+<li>If they do not reply in 30 minutes, the next person gets it.</li>
+</ol>
+<h2>Step 1: the form</h2>
+<p>Use a simple form with name, phone, preferred days and service. Responses go into a Google Sheet. See <a href="/chairflow-site-pages/guides/google-forms-to-sheets-booking.html">Google Forms to Sheets</a>.</p>
+<h2>Step 2: the trigger</h2>
+<p>In <a href="https://www.make.com/en/register?pc=niki4on">Make</a> (free plan available, check limits), watch your calendar for cancelled events. When one appears, read the date and time.</p>
+<h2>Step 3: the message</h2>
+<p>Search the waitlist sheet for the first person whose preferred days match. Send:</p>
+<blockquote>
+<p>Hi {name}, a slot just opened on {day} at {time}. Reply YES in the next 30 minutes to take it.</p>
+</blockquote>
+<h2>Step 4: keep it fair</h2>
+<ul>
+<li>Order the list by sign-up time.</li>
+<li>Remove people once they are booked.</li>
+<li>Never promise a slot you cannot hold.</li>
+</ul>
+<h2>Is it worth it?</h2>
+<p>If you have even two cancellations a week, filling them pays for the setup quickly. Pair it with <a href="/chairflow-site-pages/guides/how-to-reduce-no-shows-barbershop.html">no-show reduction</a> to protect your calendar from both sides.</p></main>
+<footer><nav><span>© ChairFlow. Some links are affiliate links, see <a href="/chairflow-site-pages/disclosure.html">disclosure</a>.</span></nav></footer></body></html>
