@@ -11,7 +11,7 @@
 <li>Model: GLM-5.4 on Nebius Token Factory, with function calling. The model proposes a tool call, and plain code checks it against the calendar.</li>
 <li>12 model calls, 9,025 prompt tokens and 1,000 completion tokens for the whole conversation.</li>
 </ul>
-<h2>The real conversation (English)</h2>
+<h2>First run: the real conversation (English)</h2>
 <blockquote>
 <p><strong>Customer:</strong> Hi, what do you offer and how much?</p>
 <p><strong>Bot:</strong> Hi! Here's what we offer: Haircut, €25 (30 min). Beard trim, €15 (30 min). Haircut + beard, €35 (60 min). Would you like to book one of these?</p>
@@ -23,7 +23,7 @@
 <p><strong>Bot:</strong> All confirmed, Tom! Wednesday, 23 December 2026, 14:00, haircut, €25.</p>
 </blockquote>
 <p>The owner got a message: "New booking #1: Tom - Haircut at 2026-12-23T14:00:00."</p>
-<h2>The real conversation (Dutch)</h2>
+<h2>First run: the real conversation (Dutch)</h2>
 <blockquote>
 <p><strong>Customer:</strong> Hoi, kan ik morgen een knipbeurt boeken om 14:00?</p>
 <p><strong>Bot:</strong> Hoi! Morgen (woensdag 23 december) is 14:00 helaas niet vrij. Wel beschikbaar: 13:30 of 14:30. De knipbeurt kost €25 en duurt 30 minuten. Welke tijd wil je, en onder welke naam mag ik de afspraak zetten?</p>
@@ -33,6 +33,13 @@
 <p><strong>Bot:</strong> Er is nog geen afspraak geboekt, Anna, dus er valt niets te annuleren. Wil je toch liever een andere tijd boeken, of laat je het zo?</p>
 </blockquote>
 <p>The 14:00 slot was already taken by Tom's booking, and the assistant offered two free times instead of double booking. It also did not invent a booking to cancel.</p>
+<h2>The bug and the fix</h2>
+<p>The model booked without waiting for a yes. The project fixed it in code, not in the prompt: a booking is allowed only after the customer's last message is an explicit yes, and a test covers it (commit "Require explicit customer yes before booking"). The repository also contains a second live chat on the same model after that change (<code>docs/live_chat.json</code>). There the assistant first summarises the booking and asks to confirm, and books only after the answer:</p>
+<blockquote><p><strong>Customer:</strong> Haircut tomorrow afternoon, around 14:00. I'm Tom.</p>
+<p><strong>Bot:</strong> Great, Tom! Here's your booking summary: Haircut, Wednesday, 23 December 2026 at 14:00, €25, Tom. Shall I book this for you? Please reply <strong>yes</strong> to confirm.</p>
+<p><strong>Customer:</strong> yes</p>
+<p><strong>Bot:</strong> Booked! Haircut, Wednesday, 23 December 2026 at 14:00, €25.</p></blockquote>
+<p>In that run the Dutch customer also got a summary and a "Klopt dit?" question before the booking, and the owner was notified of both bookings.</p>
 <h2>What worked</h2>
 <ul>
 <li>It answered in the customer's language, with prices from the business file.</li>
@@ -41,7 +48,7 @@
 </ul>
 <h2>What did not work yet</h2>
 <ul>
-<li>In the English chat the model booked right after the name and time, before the customer said yes. The project then added a code rule that allows a booking only after an explicit yes, and a test for it. The project notes do not say the live chat was repeated after that change.</li>
+<li>In the first run the English chat was booked right after the name and time, before the customer said yes. That was a bug, found in this test.</li>
 <li>The Telegram front end has not been tested against the real Telegram API. Only the agent was tested live.</li>
 <li>It is one short conversation. It says nothing about how it behaves with real clients, slang, voice notes or changed plans.</li>
 </ul>
