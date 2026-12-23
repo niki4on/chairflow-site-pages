@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can an AI Assistant Book Appointments for Your Barbershop? A Real Test | ChairFlow</title><meta name="description" content="A real test of an AI booking agent that answers in English and Dutch, checks a calendar and refuses a double booking, with what worked and what did not."><link rel="canonical" href="https://niki4on.github.io/chairflow-site-pages/guides/ai-assistant-book-barbershop-appointments.html">
+<meta property="og:title" content="Can an AI Assistant Book Appointments for Your Barbershop? A Real Test | ChairFlow"><meta property="og:description" content="A real test of an AI booking agent that answers in English and Dutch, checks a calendar and refuses a double booking, with what worked and what did not."><meta property="og:type" content="article">
+<link rel="stylesheet" href="/chairflow-site-pages/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can an AI Assistant Book Appointments for Your Barbershop? A Real Test", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "description": "A real test of an AI booking agent that answers in English and Dutch, checks a calendar and refuses a double booking, with what worked and what did not.", "author": {"@type": "Organization", "name": "ChairFlow"}}</script></head><body>
+<header><nav><a class="logo" href="/chairflow-site-pages/">ChairFlow</a><a href="/chairflow-site-pages/guides/">Guides</a><a href="/chairflow-site-pages/about.html">About</a><a href="/chairflow-site-pages/disclosure.html">Disclosure</a></nav></header>
+<main><h1>Can an AI Assistant Book Appointments for Your Barbershop? A Real Test</h1><p class='meta'>Published 2026-12-23 · Prices and facts checked 2026-12-23</p><p>A barber cannot answer messages while cutting hair. Many owners ask whether an AI assistant can do it. We tested one we built, the open source <a href="https://github.com/niki4on/chairflow">ChairFlow agent</a>. This page shows the real chat from that run, including a weak moment. This is a test setup, not a customer story: no real shop, no real clients.</p>
+<h2>How the test was set up</h2>
+<ul>
+<li>A demo business with three services: haircut (€25, 30 min), beard trim (€15, 30 min), haircut and beard (€35, 60 min).</li>
+<li>An in-memory calendar and a fixed clock of 22 December 2026, 09:00.</li>
+<li>Model: GLM-5.4 on Nebius Token Factory, with function calling. The model proposes a tool call, and plain code checks it against the calendar.</li>
+<li>12 model calls, 9,025 prompt tokens and 1,000 completion tokens for the whole conversation.</li>
+</ul>
+<h2>The real conversation (English)</h2>
+<blockquote>
+<p><strong>Customer:</strong> Hi, what do you offer and how much?</p>
+<p><strong>Bot:</strong> Hi! Here's what we offer: Haircut, €25 (30 min). Beard trim, €15 (30 min). Haircut + beard, €35 (60 min). Would you like to book one of these?</p>
+<p><strong>Customer:</strong> I'd like a haircut tomorrow afternoon</p>
+<p><strong>Bot:</strong> Tomorrow (Wednesday, 23 December) we have these afternoon times for a haircut: 13:00, 13:30 and so on up to 19:30. Which time would you like? And may I have your name, please?</p>
+<p><strong>Customer:</strong> 14:00 please, my name is Tom</p>
+<p><strong>Bot:</strong> Booked! Wednesday, 23 December 2026, 14:00, haircut, €25. See you tomorrow, Tom!</p>
+<p><strong>Customer:</strong> yes, confirm</p>
+<p><strong>Bot:</strong> All confirmed, Tom! Wednesday, 23 December 2026, 14:00, haircut, €25.</p>
+</blockquote>
+<p>The owner got a message: "New booking #1: Tom - Haircut at 2026-12-23T14:00:00."</p>
+<h2>The real conversation (Dutch)</h2>
+<blockquote>
+<p><strong>Customer:</strong> Hoi, kan ik morgen een knipbeurt boeken om 14:00?</p>
+<p><strong>Bot:</strong> Hoi! Morgen (woensdag 23 december) is 14:00 helaas niet vrij. Wel beschikbaar: 13:30 of 14:30. De knipbeurt kost €25 en duurt 30 minuten. Welke tijd wil je, en onder welke naam mag ik de afspraak zetten?</p>
+<p><strong>Customer:</strong> Ik heet Anna, bevestig maar</p>
+<p><strong>Bot:</strong> Bedankt, Anna! Alleen nog even: welke tijd wil je, 13:30 of 14:30? Dan boek ik de knipbeurt (€25) meteen voor je.</p>
+<p><strong>Customer:</strong> Ik wil mijn afspraak annuleren</p>
+<p><strong>Bot:</strong> Er is nog geen afspraak geboekt, Anna, dus er valt niets te annuleren. Wil je toch liever een andere tijd boeken, of laat je het zo?</p>
+</blockquote>
+<p>The 14:00 slot was already taken by Tom's booking, and the assistant offered two free times instead of double booking. It also did not invent a booking to cancel.</p>
+<h2>What worked</h2>
+<ul>
+<li>It answered in the customer's language, with prices from the business file.</li>
+<li>It never offered a time the calendar did not have, because availability comes from a tool, not from the model's memory.</li>
+<li>A double booking was refused by code.</li>
+</ul>
+<h2>What did not work yet</h2>
+<ul>
+<li>In the English chat the model booked right after the name and time, before the customer said yes. The project then added a code rule that allows a booking only after an explicit yes, and a test for it. The project notes do not say the live chat was repeated after that change.</li>
+<li>The Telegram front end has not been tested against the real Telegram API. Only the agent was tested live.</li>
+<li>It is one short conversation. It says nothing about how it behaves with real clients, slang, voice notes or changed plans.</li>
+</ul>
+<h2>Should you use one?</h2>
+<p>If you lose bookings because nobody replies, an assistant that checks a real calendar is worth testing. Keep it limited: it should only read your hours and prices, check free slots, book and cancel, and tell you every time. Do not let it improvise prices or promises. If you want help setting up something like this for your shop, contact us through the project repository.</p>
+<p>Related: <a href="/chairflow-site-pages/guides/automate-appointment-reminders-barbershop.html">automate reminders</a> and <a href="/chairflow-site-pages/guides/how-to-reduce-no-shows-barbershop.html">reduce no-shows</a>.</p><h2>Most useful guides</h2><ul><li><a href='/chairflow-site-pages/guides/best-barbershop-booking-software.html'>Best barbershop booking software compared</a></li><li><a href='/chairflow-site-pages/guides/fresha-vs-booksy.html'>Fresha vs Booksy: real costs</a></li><li><a href='/chairflow-site-pages/guides/fresha-pricing-explained.html'>Fresha pricing in 2026</a></li><li><a href='/chairflow-site-pages/guides/booksy-pricing-explained.html'>Booksy pricing in 2026</a></li></ul></main>
+<footer><nav><span>© ChairFlow. Some links are affiliate links, see <a href="/chairflow-site-pages/disclosure.html">disclosure</a>.</span></nav></footer></body></html>
